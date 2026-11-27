@@ -1,0 +1,38 @@
+# Maintainer: callmetango
+# Contributor: Felix Yan <felixonmars@archlinux.org>
+# Contributor: Antonio Rojas <arojas@archlinux.org>
+# Contributor: Andrea Scarpino <andrea@archlinux.org>
+
+pkgname=sonic-exiv2-library
+pkgver=26.08.3
+pkgrel=1
+pkgdesc='A library to manipulate pictures metadata'
+url='https://github.com/Sonic-DE/sonic-exiv2-library'
+arch=('x86_64')
+license=(
+	'GPL-2.0-or-later'
+	'LGPL-2.0-or-later'
+)
+depends=(
+	'exiv2'
+	'glibc'
+	'libgcc'
+	'libstdc++'
+	'qt6-base'
+)
+makedepends=('sonic-frameworks-cmake-modules')
+provides=('libkexiv2')
+conflicts=('libkexiv2')
+groups=('sonicde')
+source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
+sha256sums=('42798da6835e39f1c799f7b3e04d75c6d5fd84208c51271c6ae1bd653199f140')
+
+build() {
+	cmake -B build -S "$pkgname-$pkgver" \
+		-DBUILD_TESTING=OFF
+	cmake --build build
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build
+}

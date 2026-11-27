@@ -1,0 +1,21 @@
+pkgbase = sonic-silver-icons
+	pkgdesc = Silver icon theme
+	pkgver = 6.31.0.2
+	pkgrel = 1
+	url = https://github.com/Sonic-DE/sonic-silver-icons
+	arch = x86_64
+	groups = sonicde-frameworks
+	license = LGPL-3.0-or-later
+	license = LGPL-2.1-only
+	makedepends = python-lxml
+	makedepends = sonic-frameworks-cmake-modules
+	depends = glibc
+	depends = qt6-base
+	provides = breeze-icons
+	conflicts = breeze-icons
+	replaces = sonic-frameworks-silver-icons
+	options = !debug
+	source = sonic-silver-icons-6.31.0.2.tar.gz::https://github.com/Sonic-DE/sonic-silver-icons/archive/refs/tags/6.31.0.2.tar.gz
+	sha256sums = 8e38205e317f2ec5cded6300eb39b2aeba4d2f04db22b575a04947fb4436099d
+
+pkgname = sonic-silver-icons

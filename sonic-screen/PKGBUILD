@@ -4,47 +4,47 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-screen
-pkgver=6.7.4
+pkgver=6.8.2
 pkgrel=1
 pkgdesc='SonicDE screen management software'
-arch=(x86_64)
+arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-screen'
-license=(LGPL-2.0-or-later)
-depends=(glibc
-         kcmutils
-         kconfig
-         kcrash
-         kdbusaddons
-         ki18n
-         kimageformats
-         kitemmodels
-         ksvg
-         libstdc++
-         libx11
-         libxcb
-         libxi
-         plasma5support
-         qt6-base
-         qt6-declarative
-         sonic-frameworks-core-addons
-         sonic-frameworks-quick-ui
-         sonic-frameworks-windowsystem
-         sonic-interface-libraries
-         sonic-screen-library)
-makedepends=(sonic-frameworks-cmake-modules)
-provides=(kscreen)
-conflicts=(kscreen)
-groups=(sonicde)
+license=('LGPL-2.0-or-later')
+depends=(
+	'glibc'
+	'libstdc++'
+	'libx11'
+	'libxcb'
+	'libxi'
+	'qt6-base'
+	'qt6-declarative'
+	'sonic-frameworks-core-addons'
+	'sonic-frameworks-crash-handler'
+	'sonic-frameworks-data-models'
+	'sonic-frameworks-dbus'
+	'sonic-frameworks-image-formats'
+	'sonic-frameworks-internationalization'
+	'sonic-frameworks-quick-ui'
+	'sonic-frameworks-settings'
+	'sonic-frameworks-settings-utils'
+	'sonic-frameworks-svg'
+	'sonic-frameworks-windowsystem'
+	'sonic-interface-libraries'
+	'sonic-screen-library'
+)
+makedepends=('sonic-frameworks-cmake-modules')
+provides=('kscreen')
+conflicts=('kscreen')
+groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('891f0baeda5416bf6d1eb4f2b4c5b7f0bfd4abe1df3652fce2a23369cedc407d')
+sha256sums=('18c699888476b0e854759faeec5d40120f4738de6b2bb1017ec0b7182d7efc12')
 
 build() {
-  cmake -B build  -S $pkgname-$pkgver \
-    -DBUILD_TESTING=OFF \
-    -DCMAKE_INSTALL_LIBEXECDIR=lib
-  cmake --build build
+	cmake -B build -S "$pkgname-$pkgver" \
+		-DBUILD_TESTING=OFF
+	cmake --build build
 }
 
 package() {
-  DESTDIR="$pkgdir" cmake --install build
+	DESTDIR="$pkgdir" cmake --install build
 }

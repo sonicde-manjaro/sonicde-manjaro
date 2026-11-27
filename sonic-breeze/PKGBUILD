@@ -1,51 +1,47 @@
 # Maintainer: callmetango
-# Contributor: artist <artist@artixlinux.org>
+# Contributor: Felix Yan <felixonmars@archlinux.org>
+# Contributor: Antonio Rojas <arojas@archlinux.org>
+# Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-breeze
-_pkgname=sonic-breeze
-pkgver=6.7.4.7
+pkgver=6.8.2
 pkgrel=1
-pkgdesc='Highly customizable binary Window Decoration, Application Style and Global Theme plugin for SonicDE.'
-arch=(x86_64)
+pkgdesc='Artwork, styles and assets for the Breeze visual style for SonicDE'
+arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-breeze'
 license=('LGPL-2.0-or-later')
-depends=(frameworkintegration
-         gcc-libs
-         glibc
-         hicolor-icon-theme
-         kcmutils
-         kcolorscheme
-         kconfig
-         ki18n
-         kiconthemes
-         kwidgetsaddons
-         libstdc++
-         qt6-base
-         qt6-declarative
-         qt6-svg
-         sonic-decoration
-         sonic-frameworks-color-scheme
-         sonic-frameworks-core-addons
-         sonic-frameworks-gui-addons
-         sonic-frameworks-icon-themes
-         sonic-frameworks-quick-ui
-         sonic-frameworks-silver-icons
-         sonic-frameworks-windowsystem
-         sonic-silver
-         xdg-utils)
-makedepends=(sonic-frameworks-cmake-modules)
-conflicts=(breeze-cursors)
-groups=(sonicde)
+depends=(
+	'glibc'
+	'libstdc++'
+	'qt6-base'
+	'qt6-declarative'
+	'qt6-svg'
+	'sonic-decoration'
+	'sonic-frameworks-color-scheme'
+	'sonic-frameworks-core-addons'
+	'sonic-frameworks-gui-addons'
+	'sonic-frameworks-icon-themes'
+	'sonic-frameworks-internationalization'
+	'sonic-frameworks-qt-integration'
+	'sonic-frameworks-quick-ui'
+	'sonic-frameworks-settings'
+	'sonic-frameworks-settings-utils'
+	'sonic-frameworks-widgets-addons'
+	'sonic-frameworks-windowsystem'
+	'sonic-silver-icons'
+)
+makedepends=('sonic-frameworks-cmake-modules')
+conflicts=('breeze-cursors')
+groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('a981e72def36096a2da425060e7ee0ea55644bb773495bf9899ee3609764b5c5')
+sha256sums=('b131b77ca9d9bc15440b79fdee77df0a470e301408a26814169d5d9dba737c51')
 
 build() {
-  cmake -B build -S "${_pkgname}-${pkgver}" \
-    -DBUILD_TESTING=OFF \
-    -DBUILD_QT5=OFF
-  cmake --build build
+	cmake -B build -S "$pkgname-$pkgver" \
+		-DBUILD_TESTING=OFF
+	cmake --build build
 }
 
 package() {
-  DESTDIR="${pkgdir}" cmake --install build
+	DESTDIR="$pkgdir" cmake --install build
 }

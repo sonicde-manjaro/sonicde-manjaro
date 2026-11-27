@@ -4,58 +4,73 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-terminal
-pkgver=26.04.3.2
+pkgver=26.08.3.1
 pkgrel=1
-arch=(x86_64)
+arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-terminal'
 pkgdesc='SonicDE terminal emulator'
-license=(GPL-2.0-or-later
-         LGPL-2.0-or-later)
-depends=(glibc
-         icu
-         kbookmarks
-         kconfig
-         kcrash
-         kdbusaddons
-         ki18n
-         knewstuff
-         knotifications
-         knotifyconfig
-         kparts
-         kpty
-         kservice
-         ktextwidgets
-         kwidgetsaddons
-         kxmlgui
-         libssh
-         libstdc++
-         libxkbcommon
-         qt6-base
-         qt6-multimedia
-         sh
-         sonic-frameworks-color-scheme
-         sonic-frameworks-core-addons
-         sonic-frameworks-gui-addons
-         sonic-frameworks-icon-themes
-         sonic-frameworks-io
-         sonic-frameworks-keybind
-         sonic-frameworks-settings-ui
-         sonic-frameworks-windowsystem)
-makedepends=(sonic-frameworks-cmake-modules
-             sonic-frameworks-doctools)
+license=(
+	'GPL-2.0-or-later'
+	'LGPL-2.0-or-later'
+)
+depends=(
+	'glibc'
+	'icu'
+	'libssh'
+	'libstdc++'
+	'libxkbcommon'
+	'qt6-base'
+	'qt6-declarative'
+	'qt6-multimedia'
+	'sh'
+	'sonic-frameworks-addons-downloader'
+	'sonic-frameworks-app-info'
+	'sonic-frameworks-bookmarks'
+	'sonic-frameworks-color-scheme'
+	'sonic-frameworks-core-addons'
+	'sonic-frameworks-crash-handler'
+	'sonic-frameworks-dbus'
+	'sonic-frameworks-gui-addons'
+	'sonic-frameworks-icon-themes'
+	'sonic-frameworks-internationalization'
+	'sonic-frameworks-io'
+	'sonic-frameworks-ipc'
+	'sonic-frameworks-keybind'
+	'sonic-frameworks-logging'
+	'sonic-frameworks-notification-settings'
+	'sonic-frameworks-notifications'
+	'sonic-frameworks-pseudo-terminal'
+	'sonic-frameworks-qml-bridge'
+	'sonic-frameworks-quick-desktop-style'
+	'sonic-frameworks-quick-ui'
+	'sonic-frameworks-settings'
+	'sonic-frameworks-settings-ui'
+	'sonic-frameworks-text-widgets'
+	'sonic-frameworks-ui-components'
+	'sonic-frameworks-widgets-addons'
+	'sonic-frameworks-windowsystem'
+	'sonic-frameworks-xml-gui'
+)
+makedepends=(
+	'sonic-frameworks-cmake-modules'
+	'sonic-frameworks-doctools'
+)
 optdepends=('keditbookmarks: to manage bookmarks')
-provides=(konsole)
-conflicts=(konsole)
-groups=(sonicde)
+provides=('konsole')
+conflicts=('konsole')
+groups=(
+	'sonicde-applications'
+	'sonicde-utilities'
+)
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('f39685fbc4e47bdc7ce28299b925ff3a92d17ef0e2fe940c05a52f9e3bb44403')
+sha256sums=('1c935934832ada9d072fd9ca7c84316ae0cd105d6aabc651788c1f205383bf09')
 
 build() {
-  cmake -B build -S $pkgname-$pkgver \
-    -DBUILD_TESTING=OFF
-  cmake --build build
+	cmake -B build -S "$pkgname-$pkgver" \
+		-DBUILD_TESTING=OFF
+	cmake --build build
 }
 
 package() {
-  DESTDIR="$pkgdir" cmake --install build
+	DESTDIR="$pkgdir" cmake --install build
 }

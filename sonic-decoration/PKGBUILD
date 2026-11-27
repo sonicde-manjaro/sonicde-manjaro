@@ -4,29 +4,31 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=sonic-decoration
-pkgver=6.7.4
+pkgver=6.8.2
 pkgrel=1
 pkgdesc='Plugin based library to create window decorations'
-arch=(x86_64)
+arch=('x86_64')
 url='https://github.com/Sonic-DE/sonic-decoration'
-license=(LGPL-2.0-or-later)
-depends=(glibc
-         ki18n
-         libstdc++
-         qt6-base)
-makedepends=(sonic-frameworks-cmake-modules)
-provides=(kdecoration)
-conflicts=(kdecoration)
-groups=(sonicde)
+license=('LGPL-2.0-or-later')
+depends=(
+	'glibc'
+	'libstdc++'
+	'qt6-base'
+	'sonic-frameworks-internationalization'
+)
+makedepends=('sonic-frameworks-cmake-modules')
+provides=('kdecoration')
+conflicts=('kdecoration')
+groups=('sonicde')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('7f57a78245a957d2818321e96ac0cd5e318505a86927914395d2bae6e6f74fb9')
+sha256sums=('12af0b1814eb2c392c7545dc3082a1b2f5244b02a531ab8f25f0bff548bab031')
 
 build() {
-  cmake -B build  -S $pkgname-$pkgver \
-    -DBUILD_TESTING=OFF
-  cmake --build build
+	cmake -B build -S "$pkgname-$pkgver" \
+		-DBUILD_TESTING=OFF
+	cmake --build build
 }
 
 package() {
-  DESTDIR="$pkgdir" cmake --install build
+	DESTDIR="$pkgdir" cmake --install build
 }

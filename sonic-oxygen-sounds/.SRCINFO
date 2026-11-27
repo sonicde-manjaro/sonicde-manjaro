@@ -1,0 +1,17 @@
+pkgbase = sonic-oxygen-sounds
+	pkgdesc = The Oxygen Sound Theme
+	pkgver = 6.8.2
+	pkgrel = 1
+	url = https://github.com/Sonic-DE/sonic-oxygen-sounds
+	arch = any
+	groups = sonicde
+	license = LGPL-2.0-or-later
+	makedepends = qt6-base
+	makedepends = sonic-frameworks-cmake-modules
+	provides = oxygen-sounds
+	conflicts = oxygen-sounds
+	options = !debug
+	source = sonic-oxygen-sounds-6.8.2.tar.gz::https://github.com/Sonic-DE/sonic-oxygen-sounds/archive/refs/tags/6.8.2.tar.gz
+	sha256sums = d4ef36a0448b09ad5df91c815b05b7fb8f8f54ce2fc18b4952296929a9438e70
+
+pkgname = sonic-oxygen-sounds
